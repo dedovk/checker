@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*.log
+backend/build/
+backend/dist/
+backend/*.spec
+extension/node_modules/
+extension/dist/
+release/
+.env
+.agents/
