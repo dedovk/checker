@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Buyer Checker — налаштування</title>
+    <style>
+      body { margin: 0; background: #f4f6f9; color: #172033; font: 15px/1.45 system-ui, sans-serif; }
+      main { max-width: 620px; margin: 40px auto; padding: 24px; background: white; border-radius: 14px; box-shadow: 0 8px 30px rgba(20,29,46,.1); }
+      h1 { margin-top: 0; font-size: 24px; }
+      label { display: block; margin-top: 18px; font-weight: 600; }
+      input[type="text"], input[type="password"] { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px 12px; border: 1px solid #cbd2dc; border-radius: 8px; }
+      .checkbox { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+      .service-list { display: grid; gap: 8px; margin-top: 14px; }
+      .service-list .checkbox { padding: 9px 11px; border: 1px solid #dbe1ea; border-radius: 8px; }
+      .actions { display: flex; gap: 8px; margin-top: 22px; }
+      button { border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+      button[type="submit"] { background: #1f5fd4; color: white; }
+      #test { background: #e8eef9; color: #17499d; }
+      #status { min-height: 24px; margin-top: 14px; }
+      .ok { color: #16834b; } .error { color: #b42318; }
+      small { color: #687386; }
+      section { margin-top: 28px; padding-top: 22px; border-top: 1px solid #e1e5eb; }
+      section h2 { margin: 0 0 6px; font-size: 19px; }
+      .secondary { background: #1f5fd4; color: white; margin-top: 16px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Buyer Checker</h1>
+      <p>Локальний backend має бути запущений на цьому ноутбуці.</p>
+      <form id="settings-form">
+        <label>Адреса backend
+          <input id="backend-url" type="text" value="http://127.0.0.1:8765" />
+        </label>
+        <label>Локальний токен
+          <input id="local-token" type="password" autocomplete="off" />
+          <small>Токен показується після запуску backend із параметром <code>--setup</code>.</small>
+        </label>
+        <label class="checkbox">
+          <input id="automatic-check" type="checkbox" checked />
+          Автоматично перевіряти відкриті замовлення
+        </label>
+        <div class="service-list" aria-label="Сервіси перевірки">
+          <label class="checkbox"><input id="blackbox-enabled" type="checkbox" checked /> Перевіряти BlackBox</label>
+          <label class="checkbox"><input id="blackpost-enabled" type="checkbox" checked /> Перевіряти BlackPost</label>
+          <label class="checkbox"><input id="rozetka-enabled" type="checkbox" checked /> Перевіряти рейтинг Rozetka</label>
+        </div>
+        <div class="actions">
+          <button type="submit">Зберегти</button>
+          <button id="test" type="button">Перевірити з’єднання</button>
+        </div>
+      </form>
+      <section aria-labelledby="api-keys-heading">
+        <h2 id="api-keys-heading">API-ключі сервісів</h2>
+        <p>Ключі зберігаються у Windows Credential Manager і не зберігаються в Chrome.</p>
+        <form id="api-keys-form">
+          <label>BlackPost API-ключ
+            <input id="blackpost-api-key" type="password" autocomplete="off" placeholder="bg_..." />
+          </label>
+          <label>BlackBox API-ключ
+            <input id="blackbox-api-key" type="password" autocomplete="off" placeholder="Додасте, коли отримаєте" />
+          </label>
+          <small>Порожнє поле не змінює раніше збережений ключ.</small><br />
+          <button class="secondary" type="submit">Зберегти API-ключі</button>
+        </form>
+      </section>
+      <div id="status" role="status"></div>
+    </main>
+    <script src="options/options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Buyer Checker: Prom & Rozetka",
+  "version": "0.2.2",
+  "description": "Локальна перевірка покупців через BlackBox і BlackPost у кабінетах Prom та Rozetka.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*",
+    "https://api.greenapi.com.ua/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://my.prom.ua/*",
+        "https://prom.ua/cabinet/*",
+        "https://seller.rozetka.com.ua/*",
+        "https://*.seller.rozetka.com.ua/*",
+        "https://marketplace.rozetka.com.ua/*"
+      ],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "action": {
+    "default_title": "Buyer Checker",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  }
+}

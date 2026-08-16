@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Buyer Checker</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { width: 330px; margin: 0; background: #f5f7fb; color: #172033; font: 14px/1.4 system-ui, sans-serif; }
+      main { padding: 16px; }
+      .brand { display: flex; align-items: center; gap: 11px; margin-bottom: 15px; }
+      .brand img { width: 38px; height: 38px; }
+      h1 { margin: 0; font-size: 17px; }
+      .subtitle { margin-top: 2px; color: #687386; font-size: 12px; }
+      .control { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px; border: 1px solid #dbe1ea; border-radius: 12px; background: white; cursor: pointer; }
+      .control strong { display: block; }
+      .control small { color: #687386; }
+      .switch { position: relative; flex: 0 0 auto; width: 46px; height: 26px; }
+      .switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+      .slider { position: absolute; inset: 0; border-radius: 20px; background: #aeb7c5; transition: .18s; }
+      .slider::after { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px; border-radius: 50%; background: white; box-shadow: 0 1px 4px rgba(20,29,46,.3); transition: .18s; }
+      input:checked + .slider { background: #2364dc; }
+      input:checked + .slider::after { transform: translateX(20px); }
+      input:focus-visible + .slider { outline: 3px solid rgba(35,100,220,.25); }
+      .state { min-height: 38px; margin: 10px 2px 12px; font-size: 12px; }
+      .enabled { color: #137a46; }
+      .disabled { color: #9a5b00; }
+      button { width: 100%; padding: 9px 12px; border: 0; border-radius: 8px; background: #e7edf8; color: #17499d; font: inherit; font-weight: 600; cursor: pointer; }
+      button:hover { background: #dce6f6; }
+      .services { display: grid; gap: 7px; margin-top: 12px; }
+      .service-control { display: flex; align-items: center; justify-content: space-between; padding: 9px 11px; border: 1px solid #dbe1ea; border-radius: 9px; background: white; cursor: pointer; }
+      .service-control span:first-child { font-weight: 600; }
+      .service-switch { position: relative; width: 38px; height: 22px; }
+      .service-switch input { position: absolute; opacity: 0; }
+      .service-slider { position: absolute; inset: 0; border-radius: 20px; background: #aeb7c5; transition: .18s; }
+      .service-slider::after { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; border-radius: 50%; background: white; box-shadow: 0 1px 4px rgba(20,29,46,.3); transition: .18s; }
+      .service-switch input:checked + .service-slider { background: #2364dc; }
+      .service-switch input:checked + .service-slider::after { transform: translateX(16px); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <img src="icons/icon-48.png" alt="" />
+        <div><h1>Buyer Checker</h1><div class="subtitle">Prom та Rozetka</div></div>
+      </div>
+      <label class="control" for="checker-toggle">
+        <span><strong>Перевірка покупців</strong><small>Автоматичний режим</small></span>
+        <span class="switch">
+          <input id="checker-toggle" type="checkbox" role="switch" />
+          <span class="slider"></span>
+        </span>
+      </label>
+      <div class="services" aria-label="Сервіси перевірки">
+        <label class="service-control"><span>BlackBox</span><span class="service-switch"><input id="blackbox-toggle" type="checkbox" role="switch" /><span class="service-slider"></span></span></label>
+        <label class="service-control"><span>BlackPost</span><span class="service-switch"><input id="blackpost-toggle" type="checkbox" role="switch" /><span class="service-slider"></span></span></label>
+        <label class="service-control"><span>Rozetka рейтинг</span><span class="service-switch"><input id="rozetka-toggle" type="checkbox" role="switch" /><span class="service-slider"></span></span></label>
+      </div>
+      <div id="checker-state" class="state" aria-live="polite"></div>
+      <button id="open-options" type="button">Відкрити налаштування</button>
+    </main>
+    <script src="popup/popup.js"></script>
+  </body>
+</html>
